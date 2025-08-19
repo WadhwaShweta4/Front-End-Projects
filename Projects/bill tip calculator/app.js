@@ -7,15 +7,10 @@ function calculateTip() {
     var numberOfPeople = document.getElementById("numberPeople").value;
 
     // Validate the bill amount field.
-    if (billAmount === "") {
-        alert("Please enter bill amount.");
-        return;
-    }
-    if(billAmount<0)
-    {
-        alert("Please enter positive bill amount");
-        return;
-    }
+    if (isNaN(billAmount) || billAmount <= 0) {
+    alert("Please enter a valid positive bill amount greater than 0.");
+    return;
+}
 
     // Calculate the total tip.
     function tipCalc() {
