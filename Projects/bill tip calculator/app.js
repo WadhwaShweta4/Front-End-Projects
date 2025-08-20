@@ -1,4 +1,3 @@
-
 resetTip();
 
 document.getElementById("tip").addEventListener("change", function () {
@@ -28,7 +27,6 @@ function calculateTip() {
     let tipPercentage;
 
     if (tipSelection === "custom") {
-
         tipPercentage = parseFloat(document.getElementById("customTip").value);
         if (isNaN(tipPercentage) || tipPercentage <= 0) {
             alert(" Please enter a valid custom tip percentage greater than 0.");
@@ -65,3 +63,27 @@ function resetTip() {
     document.getElementById("customTip").style.display = "none";
     document.getElementById("result").innerHTML = "";
 }
+
+/* ------------------ Dark/Light Mode Toggle ------------------ */
+const toggleBtn = document.getElementById("modeToggle");
+const body = document.body;
+const icon = toggleBtn.querySelector("i");
+
+// Load saved mode
+if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark-mode");
+    toggleBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+}
+
+// Toggle event
+toggleBtn.addEventListener("click", () => {
+    body.classList.toggle("dark-mode");
+
+    if (body.classList.contains("dark-mode")) {
+        toggleBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+        localStorage.setItem("theme", "dark");
+    } else {
+        toggleBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+        localStorage.setItem("theme", "light");
+    }
+});
