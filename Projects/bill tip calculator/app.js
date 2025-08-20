@@ -1,51 +1,67 @@
-function calculateTip() {
-
-    resetTip();
-
-    var billAmount = document.getElementById("amount").value;
-    var tipPercentage = document.getElementById("tip").value;
-    var numberOfPeople = document.getElementById("numberPeople").value;
-
-    // Validate the bill amount field.
-    if (isNaN(billAmount) || billAmount <= 0) {
-    alert("Please enter a valid positive bill amount greater than 0.");
-    return;
-}
-
-    // Calculate the total tip.
-    function tipCalc() {
-        let tipTotal = ((billAmount * 100) * tipPercentage) / 100;
-        tipTotal = tipTotal.toFixed(2);
-        return tipTotal;
-    }
-
-    // Call tipCalc() function.
-    var totalTip = tipCalc();
-
-    if (numberOfPeople > 1) {
-        document.getElementById("multiple").style.display = "block";
-        let bill = (billAmount / numberOfPeople);
-        let tip = (totalTip / numberOfPeople);
-        document.getElementById("totalTipMultiple").innerHTML = tip.toFixed(2);
-
-        let amountEach = parseFloat(bill) + parseFloat(tip);
-        document.getElementById("totalAmountEach").innerHTML = amountEach.toFixed(2);
-
-        let multipleTotal = parseFloat(billAmount) + parseFloat(totalTip);
-        document.getElementById("billTotalmultiple").innerHTML = multipleTotal.toFixed(2);
-
-    } else {
-        document.getElementById("single").style.display = "block";
-        let singleTotal = (parseFloat(billAmount) + parseFloat(totalTip));
-        document.getElementById("tipAmount").innerHTML = totalTip;
-        document.getElementById("billTotal").innerHTML = singleTotal.toFixed(2);
-    }
-}
 
 resetTip();
 
-// Hide the single and multiple blocks
+document.getElementById("tip").addEventListener("change", function () {
+    if (this.value === "custom") {
+        document.getElementById("customTip").style.display = "block";
+    } else {
+        document.getElementById("customTip").style.display = "none";
+    }
+});
+
+function calculateTip() {
+    resetResult();
+
+    let billAmount = parseFloat(document.getElementById("amount").value);
+    let numberOfPeople = parseInt(document.getElementById("people").value);
+
+    if (isNaN(billAmount) || billAmount <= 0) {
+        alert(" Please enter a valid positive bill amount greater than 0.");
+        return;
+    }
+    if (isNaN(numberOfPeople) || numberOfPeople <= 0) {
+        alert("Number of people must be at least 1.");
+        return;
+    }
+
+    let tipSelection = document.getElementById("tip").value;
+    let tipPercentage;
+
+    if (tipSelection === "custom") {
+
+        tipPercentage = parseFloat(document.getElementById("customTip").value);
+        if (isNaN(tipPercentage) || tipPercentage <= 0) {
+            alert(" Please enter a valid custom tip percentage greater than 0.");
+            return;
+        }
+    } else {
+        tipPercentage = parseFloat(tipSelection);
+    }
+
+    let tipAmount = (billAmount * tipPercentage) / 100;
+    let totalAmount = billAmount + tipAmount;
+    let amountPerPerson = totalAmount / numberOfPeople;
+
+    document.getElementById("result").innerHTML = `
+        <h3> Calculation Summary</h3>
+        <p>Bill Amount: ₹${billAmount.toFixed(2)}</p>
+        <p>Tip Percentage: ${tipPercentage}%</p>
+        <p>Tip Amount: ₹${tipAmount.toFixed(2)}</p>
+        <p><strong>Total Amount: ₹${totalAmount.toFixed(2)}</strong></p>
+        <p>Number of People: ${numberOfPeople}</p>
+        <p><strong>Each Person Pays: ₹${amountPerPerson.toFixed(2)}</strong></p>
+    `;
+}
+
+function resetResult() {
+    document.getElementById("result").innerHTML = "";
+}
+
 function resetTip() {
-    document.getElementById("single").style.display = "none";
-    document.getElementById("multiple").style.display = "none";
+    document.getElementById("amount").value = "";
+    document.getElementById("people").value = "1";
+    document.getElementById("tip").value = "5";
+    document.getElementById("customTip").value = "";
+    document.getElementById("customTip").style.display = "none";
+    document.getElementById("result").innerHTML = "";
 }
